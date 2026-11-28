@@ -78,10 +78,6 @@
     .hero-btns { display: flex; flex-direction: column; gap: 7px; }
     .btn-add { background: #fff; color: #1B4332; border: none; border-radius: 12px; padding: 9px 13px; font-weight: 800; font-size: 12px; cursor: pointer; }
     .btn-csv { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; padding: 7px 12px; font-weight: 600; font-size: 11px; cursor: pointer; }
-    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
-    .stat-box { background: rgba(255,255,255,0.1); border-radius: 14px; padding: 10px 8px; text-align: center; }
-    .stat-title { font-size: 11px; opacity: 0.85; line-height: 1.25; }
-    .stat-val { font-size: 18px; font-weight: 800; margin-top: 4px; }
     .seg-bar { display: flex; background: var(--surface); border-radius: 14px; padding: 4px; margin-bottom: 14px; border: 1px solid var(--border); gap: 3px; overflow-x: auto; }
     .seg-btn { flex: 1; border: none; background: transparent; padding: 9px 6px; border-radius: 11px; font-size: 11px; font-weight: 800; color: var(--muted); cursor: pointer; white-space: nowrap; }
     .seg-btn.active { background: var(--card); color: var(--forest); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
@@ -126,9 +122,13 @@
     .field input, .field select, .field textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; background: var(--bg); color: var(--espresso); }
     .btn-full { width: 100%; background: var(--forest); color: #fff; border: none; border-radius: 13px; padding: 13px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 4px; }
     .btn-secondary { width: 100%; background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 13px; padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .or-divider { display: flex; align-items: center; gap: 10px; margin: 12px 0; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+    .or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .btn-green-coins { width: 100%; background: var(--ok-bg); color: var(--ok-text); border: 1.5px solid var(--forest); border-radius: 13px; padding: 13px; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .btn-green-coins:disabled { opacity: 0.55; cursor: not-allowed; }
     .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); background: var(--espresso); color: var(--bg); padding: 10px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 99; display: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
 
-    /* AUTH SCREEN (TWO-STEP SIGNUP / LOGIN) */
+    /* AUTH SCREEN */
     .auth-screen { position: fixed; inset: 0; background: var(--bg); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
     .auth-box { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 24px 20px; width: 100%; max-width: 400px; box-shadow: 0 14px 36px rgba(0,0,0,0.08); }
     .auth-logo { width: 64px; height: 64px; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 16px rgba(27,67,50,0.22); margin-bottom: 12px; display: flex; align-items: center; justify-content: center; }
@@ -257,27 +257,8 @@
   </header>
 
   <main class="container">
-    <!-- TAB 1: TRACKER -->
+    <!-- TAB 1: TRACKER (FRONT SUMMARY BLOCK REMOVED) -->
     <section id="tab-tracker">
-      <div class="hero">
-        <div class="hero-top">
-          <div>
-            <div class="hero-label">Monthly Burn Rate</div>
-            <div class="hero-amount" id="burnRate">₹0</div>
-            <div class="hero-sub" id="burnSub">≈ ₹0/day across 0 active plans</div>
-          </div>
-          <div class="hero-btns">
-            <button class="btn-add" onclick="openAddPlanModal()">+ Add Plan</button>
-            <button class="btn-csv" onclick="exportCSV()">Export CSV ↗</button>
-          </div>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-box"><div class="stat-title">Active<br>Plans</div><div class="stat-val" id="statActive">0</div></div>
-          <div class="stat-box"><div class="stat-title">Green<br>Coins (₹1)</div><div class="stat-val" style="color:#6EE7B7;" id="statWalletHero">🌿 0</div></div>
-          <div class="stat-box"><div class="stat-title">Expiring<br>≤5d</div><div class="stat-val" style="color:#FBBF24;" id="statExpiring">0</div></div>
-        </div>
-      </div>
-
       <div id="proInsightsBanner" class="card" style="display:none; border-left:4px solid var(--forest);">
         <div style="font-size:11px; font-weight:800; color:var(--forest); text-transform:uppercase;">★ Pro Smart Savings Insight</div>
         <div style="font-size:12px; color:var(--espresso); margin-top:4px;" id="proInsightText">Switching from monthly ₹349 packs to 84-day ₹949 saves ₹108 every quarter + 2x Green Coin Cashback!</div>
@@ -304,16 +285,29 @@
       <div id="historyList"></div>
     </section>
 
-    <!-- TAB 3: RECHARGE, COIN RECHARGE, GREEN COINS WALLET & CLAIMS -->
+    <!-- TAB 3: RECHARGE (WITH GREEN COINS BALANCE, EXPORT CSV, WALLET & CLAIMS) -->
     <section id="tab-recharge" style="display:none;">
+      <div class="hero" style="margin-bottom:14px;">
+        <div class="hero-top">
+          <div>
+            <div class="hero-label">Green Coins Balance (1 Coin = ₹1)</div>
+            <div class="hero-amount" id="rechargeCoinBalance">🌿 0 Coins</div>
+            <div class="hero-sub">Tap any plan below & choose your payment method or OR Green Coins</div>
+          </div>
+          <div class="hero-btns">
+            <button class="btn-add" onclick="openTopupCoinsModal()">+ Top Up Coins</button>
+            <button class="btn-csv" onclick="exportCSV()">Export CSV ↗</button>
+          </div>
+        </div>
+      </div>
+
       <div class="seg-bar">
-        <button class="seg-btn active" id="segPlansBtn" onclick="switchRechargeSubTab('plans')">⚡ Partner Plans</button>
-        <button class="seg-btn" id="segCoinRchBtn" onclick="switchRechargeSubTab('coin_recharge')">🌿 Coin Recharge</button>
-        <button class="seg-btn" id="segWalletBtn" onclick="switchRechargeSubTab('wallet')">👛 Green Coins</button>
+        <button class="seg-btn active" id="segPlansBtn" onclick="switchRechargeSubTab('plans')">⚡ Recharge Plans</button>
+        <button class="seg-btn" id="segWalletBtn" onclick="switchRechargeSubTab('wallet')">👛 Wallet & Coupons</button>
         <button class="seg-btn" id="segRewardsBtn" onclick="switchRechargeSubTab('rewards')">🎁 Claims</button>
       </div>
 
-      <!-- SUB-TAB A: PARTNER BROWSE PLANS -->
+      <!-- SUB-TAB A: BROWSE PLANS (PAY OPTIONS INCLUDE EXISTING METHODS + OR PAY WITH GREEN COINS) -->
       <div id="recharge-sub-plans">
         <div class="fc-number-box">
           <div style="font-size:11px; font-weight:800; color:var(--muted); margin-bottom:6px; text-transform:uppercase;">Recharging Mobile Number</div>
@@ -326,9 +320,6 @@
               <option value="BSNL">BSNL</option>
             </select>
           </div>
-          <div style="font-size:11px; color:var(--forest); font-weight:700; margin-top:8px;">
-            💡 Recharge via partner checkout & earn <b>Green Coins (1 Coin = ₹1)</b> directly in your wallet!
-          </div>
         </div>
 
         <div class="filters">
@@ -340,62 +331,17 @@
         <div id="rechargeCatalogList"></div>
       </div>
 
-      <!-- SUB-TAB B: RECHARGE USING GREEN COINS (MANUAL ADMIN FULFILLMENT) -->
-      <div id="recharge-sub-coin-rch" style="display:none;">
-        <div class="card" style="background:linear-gradient(135deg, var(--surface), var(--card)); border-left:4px solid var(--forest);">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="font-size:11px; font-weight:800; color:var(--forest); text-transform:uppercase;">🌿 Instant Green Coin Recharge</div>
-              <div style="font-size:12px; color:var(--muted); margin-top:3px;">Select any plan below and pay using your <b>Green Coins (1 Coin = ₹1)</b>. Admin fulfills your recharge directly!</div>
-            </div>
-            <div style="text-align:right; flex-shrink:0;">
-              <div style="font-size:16px; font-weight:800; color:var(--forest);" id="coinRchBalBadge">🌿 0</div>
-              <button class="link-btn" style="font-size:11px;" onclick="openTopupCoinsModal()">+ Top Up</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="fc-number-box">
-          <div style="font-size:11px; font-weight:800; color:var(--muted); margin-bottom:6px; text-transform:uppercase;">Target Number & Operator</div>
-          <div class="fc-row">
-            <input type="tel" id="crPhoneInput" class="fc-input" maxlength="10" placeholder="10-digit number" />
-            <select id="crOpSelect" class="fc-select" onchange="renderCoinRechargeCatalog()">
-              <option value="Jio">Jio</option>
-              <option value="Airtel">Airtel</option>
-              <option value="Vi">Vi</option>
-              <option value="BSNL">BSNL</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="filters">
-          <button class="chip active" onclick="setCoinCatFilter('popular', this)">Popular 5G</button>
-          <button class="chip" onclick="setCoinCatFilter('quarterly', this)">84 Days Value</button>
-          <button class="chip" onclick="setCoinCatFilter('annual', this)">Annual (365d)</button>
-          <button class="chip" onclick="setCoinCatFilter('addon', this)">Data & Voice</button>
-        </div>
-
-        <div id="coinRechargeCatalogList"></div>
-
-        <div class="card" style="margin-top:14px;">
-          <h3 style="font-size:15px; margin-bottom:8px;">📋 My Green Coin Recharge Orders</h3>
-          <div id="userCoinOrdersList"></div>
-        </div>
-      </div>
-
-      <!-- SUB-TAB C: GREEN COINS WALLET, TOP-UP & COUPONS -->
+      <!-- SUB-TAB B: GREEN COINS WALLET, TOP-UP & COUPONS -->
       <div id="recharge-sub-wallet" style="display:none;">
-        <div class="hero" style="margin-bottom:14px;">
-          <div class="hero-top">
-            <div>
-              <div class="hero-label">Green Coins Balance (1 Coin = ₹1)</div>
-              <div class="hero-amount" id="walletBalanceBig">🌿 0 Coins</div>
-              <div class="hero-sub">Use Coins in "Coin Recharge" or withdraw to UPI / Bank (Min 50 Coins)</div>
-            </div>
-            <div class="hero-btns">
-              <button class="btn-add" onclick="openTopupCoinsModal()">+ Top Up Coins</button>
-              <button class="btn-csv" onclick="openWithdrawModal()">Withdraw ↗</button>
-            </div>
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <div style="font-size:11px; font-weight:800; color:var(--muted); text-transform:uppercase;">Available Green Coins</div>
+            <div style="font-size:24px; font-weight:800; color:var(--forest);" id="walletBalanceBig">🌿 0 Coins</div>
+            <div style="font-size:11px; color:var(--muted);">1 Green Coin = ₹1 • Min withdrawal: 50 Coins</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <button class="btn-pill btn-scan" onclick="openTopupCoinsModal()">+ Top Up</button>
+            <button class="btn-pill btn-pro" onclick="openWithdrawModal()">Withdraw ↗</button>
           </div>
         </div>
 
@@ -416,7 +362,7 @@
         </div>
       </div>
 
-      <!-- SUB-TAB D: PARTNER CASHBACK CLAIMS -->
+      <!-- SUB-TAB C: PARTNER CASHBACK CLAIMS -->
       <div id="recharge-sub-rewards" style="display:none;">
         <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
           <div>
@@ -513,7 +459,7 @@
   <div class="overlay" id="topupCoinsModal">
     <div class="modal">
       <h2>🌿 Top Up Green Coins</h2>
-      <p><b>1 Green Coin = ₹1</b>. Use Green Coins in the <b>Coin Recharge</b> section for instant recharge requests.</p>
+      <p><b>1 Green Coin = ₹1</b>. Use Green Coins in any recharge payment option for instant recharge requests.</p>
       <div class="field">
         <label>Number of Green Coins to Buy (Min 20)</label>
         <input type="number" id="tuCoinsInput" value="349" oninput="recalcTopupPayable()" />
@@ -537,25 +483,6 @@
         <button class="btn-full" style="background:var(--espresso);" onclick="submitCoinTopup()">Submit UTR for Green Coins ✓</button>
       </div>
       <button class="btn-secondary" onclick="closeModal('topupCoinsModal')">Cancel</button>
-    </div>
-  </div>
-
-  <!-- CONFIRM GREEN COIN RECHARGE ORDER MODAL -->
-  <div class="overlay" id="coinOrderConfirmModal">
-    <div class="modal">
-      <h2>🌿 Confirm Green Coin Recharge</h2>
-      <p>Your coins will be reserved and your recharge order will be sent to Admin for immediate fulfillment.</p>
-      <div class="fc-specs" style="margin-bottom:12px;">
-        <div><div class="fc-spec-lbl">Number</div><div class="fc-spec-val" id="coCoinPhone">9876543210</div></div>
-        <div><div class="fc-spec-lbl">Operator</div><div class="fc-spec-val" id="coCoinOp">Jio</div></div>
-        <div><div class="fc-spec-lbl">Cost</div><div class="fc-spec-val" style="color:var(--forest);" id="coCoinCost">🌿 349</div></div>
-      </div>
-      <div class="card" style="background:var(--bg); padding:11px; margin-bottom:12px;">
-        <div style="font-weight:800; font-size:14px;" id="coCoinPlanTitle">₹349 • 2 GB/day (28 Days)</div>
-        <div style="font-size:12px; color:var(--muted); margin-top:3px;" id="coCoinPlanPerks">Unlimited 5G</div>
-      </div>
-      <button class="btn-full" onclick="confirmCoinRechargeOrder()">Pay with Green Coins & Place Order ✓</button>
-      <button class="btn-secondary" onclick="closeModal('coinOrderConfirmModal')">Cancel</button>
     </div>
   </div>
 
@@ -587,11 +514,11 @@
     </div>
   </div>
 
-  <!-- PARTNER CHECKOUT MODAL -->
+  <!-- RECHARGE PAYMENT OPTIONS MODAL (EXISTING METHODS + OR PAY WITH GREEN COINS) -->
   <div class="overlay" id="checkoutModal">
     <div class="modal">
       <h2 id="coTitle">Jio ₹349 Recharge</h2>
-      <p id="coSubtitle">Apply a promo coupon & complete recharge via partner checkout to earn Green Coins.</p>
+      <p id="coSubtitle">Choose a payment method below or pay directly with your Green Coins (1 Coin = ₹1).</p>
       <div class="fc-specs" style="margin-bottom:10px;">
         <div><div class="fc-spec-lbl">Number</div><div class="fc-spec-val" id="coPhone">9876543210</div></div>
         <div><div class="fc-spec-lbl">Validity</div><div class="fc-spec-val" id="coValidity">28 Days</div></div>
@@ -607,10 +534,15 @@
         <div id="coCouponStatus" style="font-size:11px; color:var(--forest); font-weight:700; margin-top:4px;"></div>
       </div>
 
-      <button class="btn-full" onclick="proceedToPartner('paytm')">1A. Pay via Paytm ↗</button>
-      <button class="btn-full" style="background:var(--espresso); margin-top:8px;" onclick="proceedToPartner('amazon')">1B. Pay via Amazon Pay ↗</button>
-      <button class="btn-full" style="background:var(--forest-light); margin-top:8px;" onclick="proceedToPartner('operator')">1C. Pay via Operator App (MyJio / Vi) ↗</button>
-      <button class="btn-secondary" style="color:var(--forest); border-color:var(--forest); margin-top:12px;" onclick="switchToClaimFromCheckout()">2. Completed Payment? Claim Green Coins ✓</button>
+      <button class="btn-full" onclick="proceedToPartner('paytm')">Pay via Paytm ↗</button>
+      <button class="btn-full" style="background:var(--espresso); margin-top:8px;" onclick="proceedToPartner('amazon')">Pay via Amazon Pay ↗</button>
+      <button class="btn-full" style="background:var(--forest-light); margin-top:8px;" onclick="proceedToPartner('operator')">Pay via Operator App (MyJio / Vi) ↗</button>
+
+      <div class="or-divider">OR</div>
+
+      <button class="btn-green-coins" id="coGreenCoinsBtn" onclick="payRechargeWithGreenCoins()">Pay with Green Coins (0)</button>
+
+      <button class="btn-secondary" style="color:var(--forest); border-color:var(--forest); margin-top:12px;" onclick="switchToClaimFromCheckout()">Completed Partner Payment? Claim Green Coins ✓</button>
       <button class="btn-secondary" onclick="closeModal('checkoutModal')">Close</button>
     </div>
   </div>
@@ -745,7 +677,6 @@
     const STORAGE_KEY = 'planpulse_prod_v4';
     const SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbynln2eJ6TJBxb2uor0mkVs5MdjM9VDm55ORioJIBXPGkL0IVXqlmtzUcxKJj1ATGVw/exec';
 
-    // Dedicated Admin Credentials
     const ADMIN_ID = 'admin@planpulse';
     const ADMIN_PASS = 'PulseAdmin@2026';
 
@@ -798,7 +729,6 @@
         vaultLocked: false,
         currentFilter: 'all',
         catalogFilter: 'popular',
-        coinCatFilter: 'popular',
         monetization: { upiId: 'Glottedu@ptaxis', payeeName: 'PlanPulse', proPrice: 49 },
         users: [],
         plans: [],
@@ -820,7 +750,6 @@
 
     let appState = loadState();
     let selectedCheckoutPlan = null;
-    let selectedCoinPlan = null;
     let appliedCheckoutCoupon = null;
     let appliedTopupCoupon = null;
     let pendingSignupStep1 = null;
@@ -1059,7 +988,7 @@
       if (!raw || raw.startsWith('ERROR')) return showToast('SMS Bridge: ' + (raw || 'Empty response'));
 
       try {
-        const cleanedRaw = raw.replace(/[\x00-\x1F\x7F]/g, ' ');
+        const cleanedRaw = raw.replace(/[ -]/g, ' ');
         const smsList = JSON.parse(cleanedRaw);
         const now = Date.now();
         const userPhone = u.phone;
@@ -1097,16 +1026,6 @@
         renderAll();
         showToast(added > 0 ? `Found ${added} active plan(s)` : `No new active plans on ${userPhone}`);
       } catch (e) { showToast('SMS Error: ' + e.message); }
-    }
-
-    function openAddPlanModal() {
-      const u = getCurrentUser();
-      const myPlans = u ? appState.plans.filter(p => p.ownerPhone === u.phone) : [];
-      if (u && !u.isPro && myPlans.length >= 2) {
-        openModal('proModal');
-        return showToast('Free limit: 2 active plans. Upgrade to Pro for unlimited!');
-      }
-      openModal('addPlanModal');
     }
 
     function addManualPlan() {
@@ -1184,19 +1103,17 @@
       showToast(autoConfirmed ? 'UTR Auto-Verified! PlanPulse Pro Unlocked ★' : 'UTR Submitted! Pro unlocks once Admin verifies.');
     }
 
-    /* ================= RECHARGE SUB-TABS ================= */
+    /* ================= RECHARGE SUB-TABS & CATALOG ================= */
     function switchRechargeSubTab(sub) {
       document.getElementById('recharge-sub-plans').style.display = (sub === 'plans') ? 'block' : 'none';
-      document.getElementById('recharge-sub-coin-rch').style.display = (sub === 'coin_recharge') ? 'block' : 'none';
       document.getElementById('recharge-sub-wallet').style.display = (sub === 'wallet') ? 'block' : 'none';
       document.getElementById('recharge-sub-rewards').style.display = (sub === 'rewards') ? 'block' : 'none';
 
       document.getElementById('segPlansBtn').classList.toggle('active', sub === 'plans');
-      document.getElementById('segCoinRchBtn').classList.toggle('active', sub === 'coin_recharge');
       document.getElementById('segWalletBtn').classList.toggle('active', sub === 'wallet');
       document.getElementById('segRewardsBtn').classList.toggle('active', sub === 'rewards');
 
-      if (sub === 'coin_recharge') renderCoinRechargeCatalog();
+      if (sub === 'plans') renderRechargeCatalog();
       if (sub === 'wallet') renderWalletAndCoupons();
       if (sub === 'rewards') { renderRewards(); syncAllCloudData(); }
     }
@@ -1230,133 +1147,11 @@
               </div>
               <div style="text-align:right;">
                 <div class="plan-price">₹${p.price}</div>
-                <button class="btn-renew" style="margin-top:8px;" onclick="openPlanCheckout('${op}', '${p.id}')">Partner Pay →</button>
+                <button class="btn-renew" style="margin-top:8px;" onclick="openPlanCheckout('${op}', '${p.id}')">Pay Options →</button>
               </div>
             </div>
           </div>`;
       }).join('');
-    }
-
-    /* ================= COIN RECHARGE SECTION ================= */
-    function setCoinCatFilter(cat, btn) {
-      appState.coinCatFilter = cat;
-      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      renderCoinRechargeCatalog();
-    }
-
-    function renderCoinRechargeCatalog() {
-      const u = getCurrentUser();
-      const bal = (u && u.walletBalance) || 0;
-      document.getElementById('coinRchBalBadge').textContent = `🌿 ${bal} Coins`;
-
-      const list = document.getElementById('coinRechargeCatalogList');
-      const op = document.getElementById('crOpSelect').value || 'Jio';
-      const catalog = RECHARGE_CATALOG[op] || RECHARGE_CATALOG.Jio;
-      let items = catalog.filter(p => p.cat === appState.coinCatFilter);
-      if (!items.length) items = catalog;
-
-      list.innerHTML = items.map(p => {
-        const canAfford = bal >= p.price;
-        return `
-          <div class="card">
-            <div class="card-row">
-              <div>
-                <span class="badge">${op} • ${p.validity}</span>
-                <span class="badge ${canAfford ? 'badge-ok' : 'badge-warn'}" style="margin-left:4px;">${canAfford ? 'Ready via Coins' : `Need ${p.price - bal} more`}</span>
-                <div class="plan-title" style="margin-top:6px;">₹${p.price} • ${p.data}</div>
-                <div class="plan-meta">${p.perks}</div>
-              </div>
-              <div style="text-align:right;">
-                <div class="plan-price" style="color:var(--forest);">🌿 ${p.price}</div>
-                <button class="btn-renew" style="margin-top:8px;" onclick="openCoinOrderModal('${op}', '${p.id}')">Use Coins →</button>
-              </div>
-            </div>
-          </div>`;
-      }).join('');
-
-      const oList = document.getElementById('userCoinOrdersList');
-      const myOrders = u ? (appState.coinRecharges || []).filter(o => o.ownerPhone === u.phone) : [];
-      oList.innerHTML = myOrders.length ? myOrders.map(o => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border);">
-          <div>
-            <div style="font-weight:800; font-size:13px;">${o.operator} ₹${o.planPrice} • ${o.targetPhone}</div>
-            <div style="font-size:11px; color:var(--muted);">${o.planData} (${o.planValidity}) • ${o.date}</div>
-          </div>
-          <span class="badge ${o.status === 'Completed' ? 'badge-ok' : 'badge-warn'}">${o.status === 'Completed' ? '🟢 RECHARGED' : '🟡 PROCESSING'}</span>
-        </div>`).join('') : '<p style="font-size:12px; color:var(--muted);">No Green Coin recharge orders yet.</p>';
-    }
-
-    function openCoinOrderModal(op, planId) {
-      const u = getCurrentUser();
-      if (!u) return;
-      const phone = document.getElementById('crPhoneInput').value.replace(/\D/g, '');
-      if (phone.length !== 10) return showToast('Enter a valid 10-digit mobile number first');
-      const plan = (RECHARGE_CATALOG[op] || []).find(p => p.id === planId);
-      if (!plan) return;
-
-      const bal = u.walletBalance || 0;
-      if (bal < plan.price) {
-        showToast(`Insufficient Green Coins (Have ${bal}, need ${plan.price}). Top up coins!`);
-        return openTopupCoinsModal(plan.price - bal);
-      }
-
-      selectedCoinPlan = { ...plan, op, targetPhone: phone };
-      document.getElementById('coCoinPhone').textContent = phone;
-      document.getElementById('coCoinOp').textContent = op;
-      document.getElementById('coCoinCost').textContent = `🌿 ${plan.price} Coins`;
-      document.getElementById('coCoinPlanTitle').textContent = `${op} ₹${plan.price} • ${plan.data} (${plan.validity})`;
-      document.getElementById('coCoinPlanPerks').textContent = plan.perks;
-      openModal('coinOrderConfirmModal');
-    }
-
-    function confirmCoinRechargeOrder() {
-      const u = getCurrentUser();
-      if (!u || !selectedCoinPlan) return;
-      if ((u.walletBalance || 0) < selectedCoinPlan.price) {
-        closeModal('coinOrderConfirmModal');
-        return showToast('Insufficient Green Coins!');
-      }
-
-      u.walletBalance -= selectedCoinPlan.price;
-      const order = {
-        id: 'CRCH' + Date.now().toString().slice(-6),
-        ownerPhone: u.phone,
-        ownerName: u.name,
-        targetPhone: selectedCoinPlan.targetPhone,
-        operator: selectedCoinPlan.op,
-        planId: selectedCoinPlan.id,
-        planPrice: selectedCoinPlan.price,
-        planData: selectedCoinPlan.data,
-        planValidity: selectedCoinPlan.validity,
-        planPerks: selectedCoinPlan.perks,
-        coinsUsed: selectedCoinPlan.price,
-        isPro: !!u.isPro,
-        status: 'Pending',
-        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
-      };
-
-      appState.coinRecharges.unshift(order);
-      appState.history.unshift({
-        id: 'hist_' + Date.now(),
-        ownerPhone: u.phone,
-        title: `${order.operator} ₹${order.planPrice} (${order.targetPhone})`,
-        amount: order.planPrice,
-        orderId: order.id,
-        date: order.date,
-        source: `🌿 ${order.coinsUsed} Green Coins`
-      });
-
-      saveState();
-      fetch(SHEETS_API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'create_coin_recharge', order })
-      }).catch(() => {});
-
-      closeModal('coinOrderConfirmModal');
-      renderAll();
-      renderCoinRechargeCatalog();
-      showToast('Recharge order placed! Admin will fulfill it shortly.');
     }
 
     /* ================= GREEN COINS TOP-UP WITH PROMO CODE DISCOUNT ================= */
@@ -1439,7 +1234,7 @@
       showToast(`Top-up of ${coins} Green Coins submitted! Credits after UTR verification.`);
     }
 
-    /* ================= PARTNER CHECKOUT & CLAIMS ================= */
+    /* ================= PAYMENT OPTIONS MODAL (PARTNER + OR GREEN COINS) ================= */
     function openPlanCheckout(op, planId) {
       const phone = document.getElementById('fcPhoneInput').value.replace(/\D/g, '');
       if (phone.length !== 10) return showToast('Enter a valid 10-digit mobile number first');
@@ -1447,6 +1242,7 @@
       if (!plan) return;
 
       const u = getCurrentUser();
+      const bal = (u && u.walletBalance) || 0;
       selectedCheckoutPlan = { ...plan, op, phone };
       appliedCheckoutCoupon = null;
       copyTextSafe(phone);
@@ -1457,7 +1253,62 @@
       document.getElementById('coEstCb').textContent = (u && u.isPro) ? plan.cbPro : plan.cbStd;
       document.getElementById('coCouponInput').value = '';
       document.getElementById('coCouponStatus').textContent = '';
+
+      const gcBtn = document.getElementById('coGreenCoinsBtn');
+      gcBtn.textContent = `Pay with Green Coins (${bal})`;
+      gcBtn.disabled = bal < plan.price;
+
       openModal('checkoutModal');
+    }
+
+    function payRechargeWithGreenCoins() {
+      const u = getCurrentUser();
+      if (!u || !selectedCheckoutPlan) return;
+      const bal = u.walletBalance || 0;
+      const cost = selectedCheckoutPlan.price;
+
+      if (bal < cost) {
+        return showToast(`Need ${cost} Green Coins (Balance: ${bal})`);
+      }
+
+      u.walletBalance = bal - cost;
+      const order = {
+        id: 'CRCH' + Date.now().toString().slice(-6),
+        ownerPhone: u.phone,
+        ownerName: u.name,
+        targetPhone: selectedCheckoutPlan.phone,
+        operator: selectedCheckoutPlan.op,
+        planId: selectedCheckoutPlan.id,
+        planPrice: selectedCheckoutPlan.price,
+        planData: selectedCheckoutPlan.data,
+        planValidity: selectedCheckoutPlan.validity,
+        planPerks: selectedCheckoutPlan.perks,
+        coinsUsed: cost,
+        isPro: !!u.isPro,
+        status: 'Pending',
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+      };
+
+      appState.coinRecharges.unshift(order);
+      appState.history.unshift({
+        id: 'hist_' + Date.now(),
+        ownerPhone: u.phone,
+        title: `${order.operator} ₹${order.planPrice} (${order.targetPhone})`,
+        amount: order.planPrice,
+        orderId: order.id,
+        date: order.date,
+        source: `🌿 ${order.coinsUsed} Green Coins`
+      });
+
+      saveState();
+      fetch(SHEETS_API_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'create_coin_recharge', order })
+      }).catch(() => {});
+
+      closeModal('checkoutModal');
+      renderAll();
+      showToast(`Paid with ${cost} Green Coins! Recharge order placed.`);
     }
 
     function applyCheckoutCoupon() {
@@ -1658,7 +1509,7 @@
 
       const list = document.getElementById('rewardsList');
       if (!myClaims.length) {
-        list.innerHTML = `<div class="empty-box"><h3>No Partner Claims Yet</h3><p>Recharge through <b>Partner Plans</b> and tap <b>+ Claim Order</b> to earn Green Coins.</p><button class="btn-pill btn-scan" onclick="openClaimModal()">+ Submit Order ID</button></div>`;
+        list.innerHTML = `<div class="empty-box"><h3>No Partner Claims Yet</h3><p>Recharge through <b>Recharge Plans</b> and tap <b>+ Claim Order</b> to earn Green Coins.</p><button class="btn-pill btn-scan" onclick="openClaimModal()">+ Submit Order ID</button></div>`;
         return;
       }
       list.innerHTML = myClaims.map(r => {
@@ -1961,7 +1812,7 @@
       });
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      if (tab === 'recharge') { renderRechargeCatalog(); renderCoinRechargeCatalog(); }
+      if (tab === 'recharge') renderRechargeCatalog();
       if (tab === 'history') renderHistory();
       if (tab === 'profile' && isAdminSession()) renderAdminPanel();
     }
@@ -2085,40 +1936,28 @@
 
       document.getElementById('proBtn').style.display = 'inline-flex';
       if (u) {
+        const bal = u.walletBalance || 0;
         const maskedPhone = appState.vaultLocked ? '••••••' + u.phone.slice(-4) : u.phone;
         document.getElementById('topAvatar').textContent = (u.name || 'U')[0].toUpperCase();
         document.getElementById('userBadge').textContent = `${u.name.split(' ')[0]} • ${maskedPhone}`;
         document.getElementById('profileSummary').textContent = `${u.name} | ${u.operator} (${u.phone})`;
         document.getElementById('fcPhoneInput').value = u.phone;
         document.getElementById('fcOpSelect').value = u.operator;
-        document.getElementById('crPhoneInput').value = u.phone;
-        document.getElementById('crOpSelect').value = u.operator;
         document.getElementById('proBtn').textContent = u.isPro ? '★ Pro Active' : '★ Pro ₹49';
         document.getElementById('accProStatusBadge').textContent = u.isPro ? '★ PRO MEMBER' : 'STANDARD';
         document.getElementById('upgradeCardProfile').style.display = u.isPro ? 'none' : 'block';
         document.getElementById('proInsightsBanner').style.display = u.isPro ? 'block' : 'none';
-        document.getElementById('statWalletHero').textContent = mask('🌿 ' + (u.walletBalance || 0));
+        document.getElementById('rechargeCoinBalance').textContent = mask(`🌿 ${bal} Coins`);
 
         if (window.AndroidAdBridge && window.AndroidAdBridge.setProStatus) {
           window.AndroidAdBridge.setProStatus(!!u.isPro);
         }
-
-        const myPlans = appState.plans.filter(p => p.ownerPhone === u.phone);
-        const monthlyBurn = myPlans.reduce((sum, p) => sum + Math.round((p.amount / (p.totalDays || 28)) * 30), 0);
-        const dailyBurn = (monthlyBurn / 30).toFixed(1);
-        const expiringCount = myPlans.filter(p => p.daysLeft <= 5).length;
-
-        document.getElementById('burnRate').textContent = mask('₹' + monthlyBurn);
-        document.getElementById('burnSub').textContent = `≈ ₹${appState.vaultLocked ? '••' : dailyBurn}/day across ${myPlans.length} active plan(s)`;
-        document.getElementById('statActive').textContent = myPlans.length;
-        document.getElementById('statExpiring').textContent = expiringCount;
       }
 
       document.getElementById('vaultBtn').textContent = appState.vaultLocked ? '🔒' : '🔓';
       renderPlans();
       renderHistory();
       renderRechargeCatalog();
-      renderCoinRechargeCatalog();
       renderRewards();
     }
 
